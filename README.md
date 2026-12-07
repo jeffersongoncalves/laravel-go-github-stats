@@ -2,6 +2,10 @@
 
 # Laravel Go GitHub Stats
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-github-stats?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-github-stats/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-github-stats/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-github-stats/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-github-stats?style=flat-square)](LICENSE.md)
+
 Self-hosted GitHub stat cards for [Laravel for Go](https://go.laravel.com): profile stats, top languages, contribution streak, trophies and a block-based metrics card, rendered as themed SVG from the GitHub GraphQL API and cached. Embed them in a profile README without depending on a public card service.
 
 Go port of [jeffersongoncalves/laravel-github-stats](https://github.com/jeffersongoncalves/laravel-github-stats).
