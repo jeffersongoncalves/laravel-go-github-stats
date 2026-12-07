@@ -1,0 +1,29 @@
+<svg width="350" height="{{.Height}}" viewBox="0 0 350 {{.Height}}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Title}}; }
+    .lang-name { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; }
+    .lang-pct { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; }
+  </style>
+
+  <rect x="0.5" y="0.5" rx="4.5" width="349" height="{{.RectHeight}}" fill="#{{.Theme.Bg}}" {{if .HideBorder}}stroke="none"{{else}}stroke="#{{.Theme.Border}}" stroke-opacity="1"{{end}}/>
+
+  <g transform="translate(25, 35)">
+    <text class="header">Most Used Languages</text>
+  </g>
+
+  <g transform="translate(25, 50)">
+    <mask id="lang-bar-mask">
+      <rect x="0" y="0" width="300" height="8" rx="4" fill="white"/>
+    </mask>
+    <g mask="url(#lang-bar-mask)">
+{{range .Bar}}      <rect x="{{.X}}" y="0" width="{{.W}}" height="8" fill="#{{.Color}}"/>
+{{end}}    </g>
+  </g>
+{{range .Languages}}
+  <g transform="translate({{.X}}, {{.Y}})">
+    <circle cx="5" cy="-4" r="5" fill="#{{.Color}}"/>
+    <text class="lang-name" x="15" y="0">{{.Name}}</text>
+    <text class="lang-pct" x="110" y="0">{{.Pct}}%</text>
+  </g>
+{{end}}
+</svg>

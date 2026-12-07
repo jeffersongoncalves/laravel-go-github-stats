@@ -1,0 +1,24 @@
+<svg width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .trophy-title { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; }
+    .trophy-level { font: 700 26px 'Segoe UI', Ubuntu, Sans-Serif; }
+    .trophy-value { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; }
+    .trophy-icon { opacity: {{.IconOpacity}}; }
+  </style>
+
+{{if .HideBorder}}  <rect x="0" y="0" rx="4.5" width="{{.Width}}" height="{{.Height}}" fill="{{.Fill}}" fill-opacity="{{.FillOpacity}}" stroke="none"/>
+{{else}}  <rect x="0.5" y="0.5" rx="4.5" width="{{.InnerWidth}}" height="{{.InnerHeight}}" fill="{{.Fill}}" fill-opacity="{{.FillOpacity}}" stroke="#{{.Theme.Border}}" stroke-opacity="1"/>
+{{end}}{{$text := .Theme.Text}}{{range .Trophies}}
+  <g transform="translate({{.X}}, {{.Y}})">
+    <rect x="0" y="0" rx="4" width="120" height="120" fill="{{.Fill}}" fill-opacity="{{.FillOpacity}}" stroke="{{.Stroke}}" stroke-opacity="0.5"/>
+    <g class="trophy-icon" transform="translate(45, 15)">
+      <svg width="30" height="30" viewBox="0 0 16 16" fill="#{{.IconColor}}">
+        {{template "icon" .Icon}}
+      </svg>
+    </g>
+    <text class="trophy-level" text-anchor="middle" x="60" y="70" fill="#{{.LevelColor}}">{{.Level}}</text>
+    <text class="trophy-title" text-anchor="middle" x="60" y="90" fill="#{{$text}}">{{.Name}}</text>
+    <text class="trophy-value" text-anchor="middle" x="60" y="108" fill="#{{$text}}" opacity="0.7">{{.Value}}</text>
+  </g>
+{{end}}
+</svg>

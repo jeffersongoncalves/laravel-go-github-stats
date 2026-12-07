@@ -1,0 +1,28 @@
+<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Title}}; }
+    .stat-label { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; }
+    .stat-value { font: 700 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; }
+    .icon { fill: #{{.Theme.Icon}}; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .stat-row { animation: fadeIn 0.3s ease-in-out forwards; opacity: 0; }
+  </style>
+
+  <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="#{{.Theme.Bg}}" {{if .HideBorder}}stroke="none"{{else}}stroke="#{{.Theme.Border}}" stroke-opacity="1"{{end}}/>
+
+  <g transform="translate(25, 35)">
+    <text class="header">{{.Title}}'s GitHub Stats</text>
+  </g>
+{{range .Stats}}
+  <g class="stat-row" style="animation-delay: {{.Delay}}ms" transform="translate(25, {{.Y}})">
+    <svg class="icon" viewBox="0 0 16 16" width="16" height="16" x="0" y="-12">
+      {{template "icon" .Icon}}
+    </svg>
+    <text class="stat-label" x="25" y="0">{{.Label}}:</text>
+    <text class="stat-value" x="220" y="0">{{.Value}}</text>
+  </g>
+{{end}}
+</svg>

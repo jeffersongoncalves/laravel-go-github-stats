@@ -1,0 +1,47 @@
+<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .stat-title { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; }
+    .stat-value { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Title}}; }
+    .stat-value-current { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Icon}}; }
+    .stat-date { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #{{.Theme.Text}}; opacity: 0.7; }
+    .divider { stroke: #{{.Theme.Border}}; stroke-width: 1; }
+    .fire { fill: #{{.Theme.Icon}}; }
+    .streak-ring { fill: none; stroke: #{{.Theme.Icon}}; stroke-width: 3; stroke-opacity: 0.4; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .section-1 { animation: fadeIn 0.4s ease forwards; }
+    .section-2 { animation: fadeIn 0.4s ease 0.15s forwards; opacity: 0; }
+    .section-3 { animation: fadeIn 0.4s ease 0.3s forwards; opacity: 0; }
+  </style>
+
+  <rect x="0.5" y="0.5" rx="4.5" width="494" height="194" fill="#{{.Theme.Bg}}" {{if .HideBorder}}stroke="none"{{else}}stroke="#{{.Theme.Border}}" stroke-opacity="1"{{end}}/>
+
+  <g transform="translate(82.5, 48)" class="section-1">
+    <text class="stat-title" text-anchor="middle" x="0" y="0">Total Contributions</text>
+    <text class="stat-value" text-anchor="middle" x="0" y="38">{{.Total}}</text>
+    <text class="stat-date" text-anchor="middle" x="0" y="56">{{.TotalRange}}</text>
+  </g>
+
+  <line class="divider" x1="165" y1="20" x2="165" y2="175"/>
+
+  <g transform="translate(247.5, 48)" class="section-2">
+    <text class="stat-title" text-anchor="middle" x="0" y="0">Current Streak</text>
+    <svg class="fire" x="-6" y="8" width="12" height="12" viewBox="0 0 16 16">
+      <path d="M7.998 14.5c2.832 0 5-1.98 5-4.5 0-1.463-.68-2.19-1.879-3.383l-.036-.037C9.865 5.343 8.66 4.088 8.198 1.5 6.698 4 6.698 5 5.998 6c-.7 1-2 1.5-2 3.5 0 2.52 1.637 5 4 5z"/>
+    </svg>
+    <circle class="streak-ring" cx="0" cy="32" r="16"/>
+    <text class="stat-value-current" text-anchor="middle" x="0" y="40">{{.Current}}</text>
+    <text class="stat-date" text-anchor="middle" x="0" y="58">{{.CurrentRange}}</text>
+  </g>
+
+  <line class="divider" x1="330" y1="20" x2="330" y2="175"/>
+
+  <g transform="translate(412.5, 48)" class="section-3">
+    <text class="stat-title" text-anchor="middle" x="0" y="0">Longest Streak</text>
+    <text class="stat-value" text-anchor="middle" x="0" y="38">{{.Longest}}</text>
+    <text class="stat-date" text-anchor="middle" x="0" y="56">{{.LongestRange}}</text>
+  </g>
+</svg>

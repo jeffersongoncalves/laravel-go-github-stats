@@ -1,0 +1,72 @@
+<svg width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, Sans-Serif; }
+    .profile { font-weight: 700; font-size: 28px; fill: #{{.Theme.Title}}; }
+    .title { font-weight: 600; font-size: 16px; fill: #{{.Theme.Title}}; }
+    .label { font-size: 12px; fill: #{{.Theme.Text}}; }
+    .value { font-weight: 600; font-size: 12px; fill: #{{.Theme.Text}}; }
+    .muted { font-size: 10px; fill: #{{.Theme.Text}}; opacity: 0.7; }
+    .grade { font-weight: 700; font-size: 22px; }
+    .icon { fill: #{{.Theme.Icon}}; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .block { animation: fadeIn 0.4s ease forwards; opacity: 0; }
+  </style>
+  <defs>
+    <linearGradient id="metrics-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#{{.Theme.Icon}}" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#{{.Theme.Icon}}" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+{{range .Blocks}}
+  <svg class="block" style="animation-delay: {{.Delay}}ms" x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}">
+{{if eq .Name "profile"}}    <text class="profile" x="{{.Center}}" y="32" text-anchor="middle">{{$.Name}}</text>
+{{else}}    <rect x="0.5" y="0.5" rx="4.5" width="{{.InnerW}}" height="{{.InnerH}}" fill="#{{$.Theme.Bg}}" stroke="{{if $.HideBorder}}none{{else}}#{{$.Theme.Border}}{{end}}"/>
+{{if eq .Name "dev-score"}}    <text class="title" x="20" y="30">Developer Score</text>
+{{$track := .Track}}{{range .Metrics}}    <g transform="translate(20, {{.Y}})">
+      <text class="label" x="0" y="10">{{.Label}}</text>
+      <text class="value" x="{{$track}}" y="10" text-anchor="end">{{.Value}}</text>
+      <rect x="0" y="16" width="{{$track}}" height="4" rx="2" fill="#{{$.Theme.Text}}" fill-opacity="0.15"/>
+      <rect x="0" y="16" width="{{.Fill}}" height="4" rx="2" fill="#{{.Color}}"/>
+    </g>
+{{end}}{{else if eq .Name "general-stats"}}    <text class="title" x="20" y="30">GitHub Stats</text>
+{{$valueX := .ValueX}}{{range .Stats}}    <g transform="translate(20, {{.Y}})">
+      <svg class="icon" viewBox="0 0 16 16" width="14" height="14" x="0" y="-11">{{template "icon" .Icon}}</svg>
+      <text class="label" x="22" y="0">{{.Label}}</text>
+      <text class="value" x="{{$valueX}}" y="0" text-anchor="end">{{.Value}}</text>
+    </g>
+{{end}}    <g transform="translate({{.RankX}}, 100)">
+      <circle r="34" fill="#{{.RankColor}}" fill-opacity="0.1" stroke="#{{.RankColor}}" stroke-width="2.5"/>
+      <text class="grade" y="8" text-anchor="middle" fill="#{{.RankColor}}">{{.Rank}}</text>
+      <text class="muted" y="56" text-anchor="middle">Rating</text>
+    </g>
+{{else if eq .Name "languages"}}    <text class="title" x="20" y="30">Most Used Languages</text>
+    <defs>
+      <clipPath id="metrics-lang-bar"><rect width="{{.Bar}}" height="10" rx="5"/></clipPath>
+    </defs>
+    <g transform="translate(20, 48)" clip-path="url(#metrics-lang-bar)">
+      <rect width="{{.Bar}}" height="10" fill="#{{$.Theme.Text}}" fill-opacity="0.15"/>
+{{range .Segments}}      <rect x="{{.X}}" width="{{.W}}" height="10" fill="#{{.Color}}"/>
+{{end}}    </g>
+{{range .Languages}}    <g transform="translate({{.X}}, {{.Y}})">
+      <circle cx="5" cy="-4" r="5" fill="#{{.Color}}"/>
+      <text class="label" x="16" y="0">{{.Name}}</text>
+      <text class="muted" x="{{.PctX}}" y="0" text-anchor="end">{{.Pct}}%</text>
+    </g>
+{{end}}{{else if eq .Name "monthly-chart"}}    <text class="title" x="20" y="30">Monthly Contributions</text>
+{{template "chart" .Chart}}{{else if eq .Name "activity-graph"}}    <text class="title" x="20" y="30">Contribution Activity</text>
+{{with .Range}}    <text class="muted" x="20" y="48">Daily contributions · {{.}}</text>
+{{end}}{{template "chart" .Chart}}{{end}}{{end}}  </svg>
+{{end}}
+</svg>
+{{define "chart"}}{{if .Empty}}    <text class="muted" x="{{.EmptyX}}" y="{{.EmptyY}}" text-anchor="middle">No contributions yet</text>
+{{else}}    <g transform="translate(0, {{.Top}})">
+      <text class="muted" x="{{.AxisX}}" y="4" text-anchor="end">{{.Max}}</text>
+      <text class="muted" x="{{.AxisX}}" y="48" text-anchor="end">{{.Mid}}</text>
+      <text class="muted" x="{{.AxisX}}" y="90" text-anchor="end">0</text>
+      <line x1="44" y1="90" x2="{{.AxisEnd}}" y2="90" stroke="#{{.Theme.Text}}" stroke-opacity="0.2"/>
+      <path d="{{.Area}}" fill="url(#metrics-area)"/>
+      <path d="{{.Line}}" fill="none" stroke="#{{.Theme.Icon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+{{$theme := .Theme}}{{range .Marks}}{{if .Dot}}      <circle cx="{{.X}}" cy="{{.Y}}" r="3.5" fill="#{{$theme.Icon}}" stroke="#{{$theme.Bg}}" stroke-width="1.5"/>
+{{end}}      <text class="muted" x="{{.X}}" y="106" text-anchor="middle">{{.Label}}</text>
+{{end}}    </g>
+{{end}}{{end}}
